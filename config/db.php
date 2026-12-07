@@ -1,5 +1,4 @@
 <?php
-
 function connectDB(
     string $dbName,
     string $host = "localhost",
@@ -21,7 +20,7 @@ $conn = connectDB("bootcamp_db");
 
 // Multiple DB example
 
-// $secondConn = connectDB("test2_db");
+// $secondConn = connectDB("test2_db");  // uncomment if want
 
 
 
