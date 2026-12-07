@@ -57,16 +57,25 @@ $latestStmt->close();
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
+
 <div class="container py-5" style="max-width: 820px;">
-    <h2 class="mb-4">Module 2: Prepared Statements, Counts &amp; Latest 3 Rows</h2>
+
+    <h2 class="mb-4">
+        Module 2: Prepared Statements, Counts &amp; Latest 3 Rows
+    </h2>
 
     <?php if ($message !== ""): ?>
+
         <div class="alert alert-<?= htmlspecialchars($alertType, ENT_QUOTES, "UTF-8") ?>">
+
             <?= htmlspecialchars($message, ENT_QUOTES, "UTF-8") ?>
+
         </div>
+
     <?php endif; ?>
 
     <!-- Form to submit new student data -->
+
     <form method="POST" action="" class="card card-body shadow-sm mb-4">
         <div class="mb-3">
             <label for="username" class="form-label">Name</label>
@@ -88,9 +97,11 @@ $latestStmt->close();
         </div>
 
         <button type="submit" class="btn btn-primary">Save to DB</button>
+
     </form>
 
     <!-- Display total count and specific column count -->
+
     <div class="row g-3 mb-4">
         <div class="col-md-6">
             <div class="card card-body shadow-sm">
@@ -108,36 +119,46 @@ $latestStmt->close();
     </div>
 
     <!-- Display latest 3 rows with selected columns only -->
+
     <div class="card card-body shadow-sm">
         <h4 class="mb-3">Latest 3 Rows (Specific Columns: id, username, track)</h4>
         <div class="table-responsive">
+
             <table class="table table-bordered table-striped mb-0">
                 <thead class="table-dark">
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Track</th>
-                </tr>
-                </thead>
-                <tbody>
-                <?php if (empty($latestRows)): ?>
                     <tr>
-                        <td colspan="3" class="text-center">No records yet.</td>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Track</th>
                     </tr>
-                <?php else: ?>
-                    <?php foreach ($latestRows as $row): ?>
+                </thead>
+
+                <tbody>
+
+                    <?php if (empty($latestRows)): ?>
                         <tr>
-                            <td><?= (int) $row["id"] ?></td>
-                            <td><?= htmlspecialchars($row["username"], ENT_QUOTES, "UTF-8") ?></td>
-                            <td><?= htmlspecialchars($row["track"], ENT_QUOTES, "UTF-8") ?></td>
+                            <td colspan="3" class="text-center">No records yet.</td>
                         </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+                    <?php else: ?>
+
+                        <?php foreach ($latestRows as $row): ?>
+                            <tr>
+                                <td><?= (int) $row["id"] ?></td>
+                                <td><?= htmlspecialchars($row["username"], ENT_QUOTES, "UTF-8") ?></td>
+                                <td><?= htmlspecialchars($row["track"], ENT_QUOTES, "UTF-8") ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+
+                    <?php endif; ?>
+
                 </tbody>
+
             </table>
+
         </div>
     </div>
 </div>
+
 </body>
 </html>
 
