@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div class="alert alert-info">
                 <strong>Submitted Name:</strong>
-                <?= htmlspecialchars($name, ENT_QUOTES, "UTF-8") ?>
+                <?= htmlspecialchars($name, ENT_QUOTES, "UTF-8") ?>  <!-- shot term of php echo -->
             </div>
 
         <?php endif; ?>
