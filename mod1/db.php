@@ -2,9 +2,9 @@
 
 function connectDB(
     string $dbName,
-    string $host = 'localhost',
-    string $user = 'root',
-    string $pass = '',
+    string $host = "localhost",
+    string $user = "root",
+    string $pass = "",
 
 ): mysqli {
     // Enable exceptions for mysqli errors
@@ -17,11 +17,11 @@ function connectDB(
 }
 
 // Primary database connection
-$conn = connectDB('bootcamp_db');
+$conn = connectDB("bootcamp_db");
 
 // Multiple DB example
 
-// $secondConn = connectDB('test2_db');
+// $secondConn = connectDB("test2_db");
 
 
 
